@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>𝘼𝙆𝙍𝙄𝙈 𝙀𝙓𝙀 · Dev Portfolio</title>
+
+    <!-- Font Awesome 6 (gratuit) pour les vrais logos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* -------------------- RESET & BASE -------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: default;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #05050A;
+            color: #E0E0E0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ---- Toile de fond (particules) ---- */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ---- Sphère lumineuse qui suit la souris ---- */
+        .glow-orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 1;
+            transition: left 0.15s ease-out, top 0.15s ease-out;
+        }
+
+        /* ---- Conteneur principal (au-dessus de tout) ---- */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 25px;
+        }
+
+        /* -------------------- HEADER / HERO -------------------- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.08);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.12);
+            color: #00F0FF;
+            padding: 6px 22px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            margin-bottom: 25px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.05);
+        }
+
+        header h1 {
+            font-size: clamp(2.8rem, 10vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #00F0FF 0%, #B026FF 50%, #FF2D95 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientMove 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Machine à écrire */
+        .typewriter-container {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 300;
+            color: #B0B0B0;
+            min-height: 3.5rem;
+            margin-bottom: 25px;
+        }
+        .typewriter-container .cursor-blink {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: #00F0FF;
+            margin-left: 5px;
+            vertical-align: text-bottom;
+            animation: blink 0.8s step-end infinite;
+        }
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #999;
+            max-width: 600px;
+            margin-bottom: 35px;
+            line-height: 1.7;
+            border-left: 3px solid rgba(0, 240, 255, 0.3);
+            padding-left: 20px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #00F0FF, #B026FF);
+            color: #fff;
+            font-weight: 700;
+            padding: 14px 44px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 60px rgba(176, 38, 255, 0.4);
+        }
+
+        /* -------------------- CONTACT (section unique) -------------------- */
+        section {
+            padding: 80px 0 60px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 60px 50px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            transition: border-color 0.4s ease;
+        }
+        .contact-card:hover {
+            border-color: rgba(0, 240, 255, 0.2);
+        }
+
+        .contact-card h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00F0FF, #B026FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-card p {
+            color: #999;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .contact-card .email-link {
+            color: #00F0FF;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            transition: 0.3s;
+            word-break: break-all;
+            display: inline-block;
+            margin-bottom: 15px;
+            border-bottom: 2px solid transparent;
+        }
+        .contact-card .email-link:hover {
+            color: #B026FF;
+            border-bottom-color: #B026FF;
+            text-shadow: 0 0 40px rgba(176, 38, 255, 0.2);
+        }
+
+        .social-links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .social-links a {
+            color: #aaa;
+            font-size: 1rem;
+            padding: 12px 34px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.3);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+        .social-links a i {
+            font-size: 1.4rem;
+        }
+
+        /* Couleurs officielles au survol */
+        .social-links .tiktok:hover {
+            color: #fff;
+            border-color: #FF0050;
+            background: rgba(255, 0, 80, 0.08);
+            box-shadow: 0 0 40px rgba(255, 0, 80, 0.15);
+            transform: translateY(-4px);
+        }
+        .social-links .whatsapp:hover {
+            color: #fff;
+            border-color: #25D366;
+            background: rgba(37, 211, 102, 0.08);
+            box-shadow: 0 0 40px rgba(37, 211, 102, 0.15);
+            transform: translateY(-4px);
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            color: #555;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+        footer span {
+            color: #00F0FF;
+        }
+
+        /* ---------------- RESPONSIVE ---------------- */
+        @media (max-width: 768px) {
+            header {
+                align-items: center;
+                text-align: center;
+            }
+            .hero-description {
+                border-left: none;
+                padding-left: 0;
+                text-align: center;
+            }
+            .contact-card {
+                padding: 30px 20px;
+            }
+            .contact-card .email-link {
+                font-size: 1.2rem;
+            }
+            .glow-orb {
+                width: 300px;
+                height: 300px;
+            }
+            .social-links a {
+                padding: 10px 22px;
+                font-size: 0.9rem;
+            }
+            .social-links a i {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            .social-links a {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas pour les particules -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Sphère de lumière qui suit la souris -->
+    <div class="glow-orb" id="glowOrb"></div>
+
+    <!-- ================= CONTENU PRINCIPAL ================= -->
+    <div class="container">
+
+        <!-- EN-TÊTE / HERO -->
+        <header>
+            <span class="badge">🚀 Disponible pour missions</span>
+            <h1>
+                <span class="gradient-text">𝘼𝙆𝙍𝙄𝙈 𝙀𝙓𝙀</span>
+            </h1>
+            <div class="typewriter-container" id="typewriter">
+                <span id="typed-text"></span><span class="cursor-blink"></span>
+            </div>
+            <p class="hero-description">
+                Développeur HTML, Python & UI Designer. Je conçois des expériences web immersives,
+                des interfaces sur-mesure et des outils innovants pour la communauté gaming.
+            </p>
+            <a href="#contact" class="btn-primary">Me contacter ↓</a>
+        </header>
+
+        <!-- SECTION CONTACT (unique) -->
+        <section id="contact">
+            <div class="contact-card">
+                <h2>📬 Discutons de votre projet</h2>
+                <p>
+                    Que ce soit pour un site web, une application ou un design,
+                    je suis prêt à relever le défi avec vous.
+                </p>
+                <a href="mailto:abdelkrimexe@gmail.com" class="email-link">abdelkrimexe@gmail.com</a>
+                <div class="social-links">
+                    <!-- Lien TikTok mis à jour avec @akrim_exe -->
+                    <a href="https://www.tiktok.com/@akrim_exe" target="_blank" class="tiktok">
+                        <i class="fab fa-tiktok"></i> TikTok
+                    </a>
+                    <a href="https://wa.me/22389805917" target="_blank" class="whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 Abdul Karim — Fait avec <span>❤️</span> et beaucoup de café
+        </footer>
+
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        // ------------------------------------------------
+        // 1. PARTICULES EN ARRIÈRE-PLAN (Canvas)
+        // ------------------------------------------------
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.radius = Math.random() * 1.8 + 0.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(0, 240, 255, 0.6)';
+                ctx.fill();
+            }
+        }
+
+        function initParticles(count = 80) {
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function drawLines() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        const opacity = (1 - dist / 150) * 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${opacity})`;
+                        ctx.lineWidth = 0.7;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            drawLines();
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ------------------------------------------------
+        // 2. SPHÈRE LUMINEUSE (SUIVI SOURIS)
+        // ------------------------------------------------
+        const glowOrb = document.getElementById('glowOrb');
+        document.addEventListener('mousemove', (e) => {
+            glowOrb.style.left = e.clientX + 'px';
+            glowOrb.style.top = e.clientY + 'px';
+        });
+
+        // ------------------------------------------------
+        // 3. MACHINE À ÉCRIRE (TYPING EFFECT)
+        // ------------------------------------------------
+        const texts = [
+            'Développeur HTML & Python',
+            'Créateur d\'applications web',
+            'UI / UX Designer passionné',
+            'Fan de Free Fire & de code'
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedElement = document.getElementById('typed-text');
+
+        function typeEffect() {
+            const currentText = texts[textIndex];
+            if (isDeleting) {
+                typedElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                speed = 400;
+            }
+            setTimeout(typeEffect, speed);
+        }
+        typeEffect();
+
+        // ------------------------------------------------
+        // 4. ANIMATION AU SCROLL (Intersection Observer)
+        // ------------------------------------------------
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        sections.forEach(section => observer.observe(section));
+
+        // Smooth scroll pour le bouton "Me contacter"
+        document.querySelector('.btn-primary').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        console.log('🔥 Portfolio Akrimexe chargé avec succès !');
+    </script>
+
+</body>
+</html>  
